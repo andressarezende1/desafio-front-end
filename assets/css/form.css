@@ -1,0 +1,72 @@
+fieldset {
+    border: 1px solid #000000;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+legend {
+    font-weight: bold;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1%;
+    padding: 10px 20px;
+}
+
+.form-control {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    padding-left: 6px;
+}
+
+input, select {
+    padding: 6px;
+    border: 1.6px solid #000000;
+    border-radius: 4px;
+}
+
+/*Complemento, descrição (produto)*/
+.w-100 { width: 99%; }
+
+/* Razão Social, Nome Fantasia, endereço*/
+.w-70{ width: 70%; }
+
+/*Pessoa*/
+.w-50 { width: 63%; }
+
+/*CEP, Bairro e Municipio*/
+.w-40 { width: 40%; }
+
+/*Espaço entre o CEP e Inscrição*/
+.w-29 { width: 29%;
+
+display: flex;
+justify-content: flex-start;}
+
+/*CNPJ, Inscrições, numero*/
+.w-28{ width: 28%; }
+
+/*Estado, telefone, email*/
+.w-17 { width: 17%; }
+
+/* Seção de Produtos -  UND,  QDTDE, Valor Unitário, Valor Total*/
+.w-24{ width: 24%; }
+
+#valor-total, #bairro, #municipio, #address, #number, #estado, #complement{
+    background-color: #abac9e;
+    font-weight: bold;
+}
+
+#valor-total:focus,  #bairro:focus, #municipio:focus, #address:focus, #number:focus, #estado:focus, #complement:focus {
+    outline: none;
+}
+
+/*Seção Anexos*/
+#anexos fieldset {
+    margin: 20px;
+}

@@ -1,0 +1,58 @@
+.modal, .modal-produto{
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    background-color: #fff;
+    border: 1px solid black;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.modal-produto{
+    width: 70%;
+}
+
+.content-modal, .content-modal-produto{
+    text-align: center;
+    padding: 50px;
+}
+
+.btns{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+}
+
+.file-salvar, .fechar-modal {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+.fechar-modal {
+    background-color: red;
+}
+
+.file-salvar {
+    background-color: blue;
+}
+
+.file-salvar:hover, .fechar-modal:hover {
+    opacity: .7;
+}
+
+input {
+    padding: 10px;
+}

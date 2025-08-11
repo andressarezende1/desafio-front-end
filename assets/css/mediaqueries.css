@@ -1,0 +1,16 @@
+@media screen and (max-width: 769px) {
+#row-product {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+    padding: 0;
+}
+
+.w-24{
+    width: 100%;
+}
+
+.icon-product {
+    display: none;
+}
+}

@@ -1,0 +1,23 @@
+.icon-trash {
+    background-color: #d90000;
+    width: 45px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.icon-view {
+    background-color: #0085b2;
+    width: 45px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.icon-product {
+    background-color: #8290cd;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.icon-product:hover, .icon-trash:hover, .icon-view:hover {
+    opacity: .7;
+}

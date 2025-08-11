@@ -1,0 +1,50 @@
+@import url(../css/icons.css);
+@import url(../css/button.css);
+@import url(../css/form.css);
+@import url(../css/modal.css);
+@import url(../css/mediaqueries.css);
+
+* {
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0px;
+}
+
+section {
+    border: 1px solid #000000;
+    border-radius: 5px;
+    margin: 30px;
+    padding: 0;
+}
+
+.section-title{
+    background: #0085b2;
+    color: white;
+    padding: 8px;
+    margin: 0;
+    border-radius: 5px 5px 0 0;
+}
+
+
+/* Seção Produtos */
+#produtos table{
+    width: 100%;
+}
+
+
+
+/*Seção Anexos*/
+td {
+    padding: 5px;
+    font-weight: bold;
+}
+
+footer {
+    margin: 30px;
+}

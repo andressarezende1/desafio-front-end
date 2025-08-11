@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio Front-End</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/style-guide/css/fluig-style-guide.min.css">
+
+    <script src="/portal/resources/js/jquery/jquery.js"></script>
+    <script src="/portal/resources/js/jquery/jquery-ui.min.js"></script>
+    <script src="/portal/resources/js/mustache/mustache-min.js"></script>
+    <script src="/style-guide/js/fluig-style-guide.min.js"></script>
+
+    <script src="./assets/javascript/cep.js"></script>
+    <script src="./assets/javascript/doc.js"></script>
+    <script src="./assets/javascript/produto.js"></script>
+    <script src="./assets/javascript/valor.js"></script>
+    <script src="./assets/javascript/fornecedor.js"></script>
+
+
+</head>
+<body>
+    <div class="fluig-style-guide">
+        <header>
+            <h1>CADASTRO FORNECEDOR/PRODUTO</h1>
+        </header>
+        <main>
+            <section id="fornecedor">
+                <h2 class="section-title">Dados do Fornecedor</h2>
+                <form role="form">
+                    <div class="row">
+                        <div class="form-control w-70">
+                            <label for="corporate">Razão Social</label>
+                            <input type="text" id="corporate" required>
+                        </div>
+                        <div class="form-control w-28">
+                            <label for="cnpj">CNPJ</label>
+                            <input type="number" id="cnpj" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-control w-70">
+                            <label for="name">Nome Fantasia</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-control w-28">
+                            <label for="state">Inscrição Estadual</label>
+                            <input type="number" id="state">
+                        </div>
+                    </div> 
+                    <div class="row">
+                            <div class="form-control w-40">
+                                <label for="cep">CEP</label>
+                                <input type="number" class="col-md-6" id="cep" required >
+                            </div> 
+                            <div class="form-control w-29">
+                                <button type="submit" class="btn-buscar" onclick="consultaCEP()">Buscar</button>
+                            </div>
+                            <div class="form-control w-28">
+                                <label for="municipal">Inscrição Municipal</label>
+                                <input type="number" id="municipal">
+                            </div> 
+                    </div>
+                    <div class="row">
+                            <div class="form-control w-70">
+                                <label for="address">Endereço</label>
+                                <input type="text" id="address" readonly>
+                            </div> 
+                            <div class="form-control w-28">
+                                <label for="number">Número</label>
+                                <input type="number" id="number" readonly>
+                            </div> 
+                    </div>
+                    <div class="row">
+                            <div class="form-control w-100">
+                            <label for="complement">Complemento</label>
+                            <input type="text" id="complement" readonly>
+                        </div>
+                    </div> 
+                    <div class="row">
+                            <div class="form-control w-40">
+                                <label for="bairro">Bairro</label>
+                                <input type="text" class="col-md-5" id="bairro" readonly>
+                            </div> 
+                            <div class="form-control w-40">
+                                <label for="municipio">Município</label>
+                                <input type="text" class="col-md-5" id="municipio" readonly>
+                            </div>
+                            <div class="form-control w-17">
+                                <label for="estado">Estado</label>
+                                <input type="text" id="estado" readonly>
+                            </div> 
+                    </div>
+                    <div class="row">
+                        <div class="form-control w-50">
+                            <label for="pessoa">Nome da Pessoa de Contato</label>
+                            <input type="text" id="pessoa">
+                        </div> 
+                        <div class="form-control w-17">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone">
+                        </div> 
+                        <div class="form-control w-17">
+                            <label for="email">Email</label> 
+                            <input type="email" id="email">
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <section id="produtos">
+                    <h2 class="section-title">Produtos</h2>
+                    <table class="produto">
+                        <tr>
+                            <td>
+                                <button class="btn-icon" aria-label="Excluir produto"> 
+                                    <img src="/assets/icons/flaticon-trash.png" alt="" class="icon-trash">
+                                </button>
+                            <td>
+                            <fieldset>
+                            <legend>Produto - 1</legend>
+                            <table>
+                                <tr>
+                                    <td rowspan="2"> 
+                                        <button class="btn-icon" aria-label="Representação de uma produto">
+                                            <img src="/assets/icons/flaticon-product.png" alt=""class="icon-product">
+                                        </button>
+                                    </td>
+                                    <td colspan="4">
+                                        <div class="row" id="row-product">
+                                            <div class="form-control w-100">
+                                            <label for="descricao">Descrição</label>
+                                            <input type="text" class="col-md-12" id="descricao">
+                                            </div> 
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="row" id="row-product">
+                                        <div class="form-control w-24">
+                                            <label for="unidade">UND. Medida</label> 
+                                            <select name="unidade" id="unidade">
+                                                <option value="" disabled selected></option>
+                                                <option value="kg">Quilograma (kg)</option>
+                                                <option value="l">Litro (l)</option>
+                                                <option value="m">Metro (M)</option>
+                                                <option value="un">Unidade (un)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-control w-24">
+                                            <label for="qtd">QDTDE. em estoque</label> 
+                                            <input type="number" id="qtd" min="0" max="1000">
+                                        </div> 
+                                        <div class="form-control w-24">
+                                            <label for="valor-uni">Valor Unitário</label> 
+                                            <input type="number" id="valor-uni">
+                                        </div> 
+                                        <div class="form-control w-24">
+                                            <label for="valor-total">Valor Total</label> 
+                                            <input type="number" id="valor-total" readonly>
+                                        </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div id="modal-produto" class="modal-produto">
+                        <div class="content-modal-produto">
+                            <h1>Adicionar Produto</h1>
+                            <table>
+                                <tr><td colspan="4">
+                                        <div class="row" id="row-product">
+                                            <div class="form-control w-100">
+                                            <label for="descricao">Descrição</label>
+                                            <input type="text" class="col-md-12" id="descricao">
+                                            </div> 
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="row" id="row-product">
+                                        <div class="form-control w-24">
+                                            <label for="unidade">UND. Medida</label> 
+                                            <select name="unidade" id="unidade">
+                                                <option value="" disabled selected></option>
+                                                <option value="kg">Quilograma (kg)</option>
+                                                <option value="l">Litro (l)</option>
+                                                <option value="m">Metro (M)</option>
+                                                <option value="un"> Unidade (un)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-control w-24">
+                                            <label for="qtd">QDTDE. em estoque</label> 
+                                            <input type="number" id="qtd" min="0" max="1000">
+                                        </div> 
+                                        <div class="form-control w-24">
+                                            <label for="valor-uni">Valor Unitário</label> 
+                                            <input type="number" id="valor-uni">
+                                        </div> 
+                                        <div class="form-control w-24">
+                                            <label for="valor-total">Valor Total</label> 
+                                            <input type="number" id="valor-total" readonly>
+                                        </div>
+                                        </div>
+                                </tr>
+                            </table>
+                            <div class="btns">
+                                <button type="button" class="fechar-modal" onclick="fecharModal()">Fechar</button>
+                                <button type="submit" class="file-salvar" onclick="salvarProduto()">Salvar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-add" onclick="addProduto()">Adicionar Produto</button>
+                </fieldset>
+            </section>
+            <section id="anexos">
+            <h2 class="section-title">Anexos</h2>
+                <fieldset>
+                    <legend>Itens</legend>
+                    <table id="tabela-anexos">
+                        <tr>
+                            <td>
+                                <button class="btn-icon" aria-label="Excluir Anexo">
+                                    <img src="/assets/icons/flaticon-trash.png" alt="" class="icon-trash">
+                                </button>
+                            </td>
+                            <td>
+                                <a href="/assets/doc/documento.pdf" download aria-label="Download do Anexo" class="btn-download">
+                                    <img src="/assets/icons/flaticon-view.png" alt="Ícone visualizar" class="icon-view">
+                                </a>
+                            </td>
+                            <td style="padding-left: 30px;"> Documento Anexo 1</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button class="btn-icon" aria-label="Excluir Anexo">
+                                    <img src="/assets/icons/flaticon-trash.png" alt="" class="icon-trash">
+                                </button>
+                            </td>
+                            <td>
+                                <a href="/assets/doc/documento.pdf" download aria-label="Download do Anexo" class="btn-download">
+                                    <img src="/assets/icons/flaticon-view.png" alt="Ícone visualizar" class="icon-view">
+                                </a>
+                            </td>
+                            <td style="padding-left: 30px;"> Documento Anexo 2 </td>
+                        </tr>
+                    </table>
+                </fieldset>
+                <button type="button" class="btn-incluir" onclick="incluirAnexo()"> Incluir Anexo</button>
+                <div id="modal" class="modal">
+                <div class="content-modal">
+                        <h1>Anexo</h1>
+                        <label for="file">Escolhe um anexo:</label>
+                        <input type="file" id="file" required>
+                        <div class="btns">
+                            <button type="button" class="fechar-modal" onclick="fecharModal()">Fechar</button>
+                            <button type="submit" class="file-salvar" onclick="salvarFile()">Salvar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <button type="submit" class="btn-salvar" onclick="salvarFornecedor()">Salvar Fornecedor</button>
+        </footer>
+    </div>
+</body>
+</html>
